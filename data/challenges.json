@@ -1,0 +1,141 @@
+[
+  {
+    "title": "Balanced Subarray Partitioning",
+    "slug": "balanced-subarray-partitioning",
+    "difficulty": "Medium",
+    "topic": "Arrays",
+    "tags": [
+      "Arrays",
+      "Prefix Sum",
+      "Greedy"
+    ],
+    "problem_statement": "Given an array of integers, determine if it can be partitioned into three non-empty contiguous subarrays such that the sum of each subarray is exactly equal. Return true if such a partition exists, otherwise false.",
+    "input_format": "A list of integers named 'nums'.",
+    "output_format": "A boolean indicating if a valid three-way partition exists.",
+    "constraints": [
+      "3 <= len(nums) <= 100000",
+      "-10000 <= nums[i] <= 10000"
+    ],
+    "examples": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            1,
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        "expected_output": true,
+        "explanation": "The array can be split as [1, 2], [1, 1, 1], [2, 1]. The sum of each subarray is 3."
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3
+          ]
+        },
+        "expected_output": false,
+        "explanation": "The total sum is 6. Each part must sum to 2. No contiguous split results in sums of 2, 2, 2."
+      }
+    ],
+    "hints": [
+      "If a total partition is possible, each part must sum to total_sum / 3.",
+      "Calculate the total sum first. If it is not divisible by 3, return false immediately.",
+      "Iterate through the array while maintaining a running prefix sum. Look for the first occurrence where the sum equals target, and then continue looking for the second occurrence."
+    ],
+    "starter_code": "def solve(nums: list[int]) -> bool:\n    pass",
+    "solution": {
+      "language": "python",
+      "function_name": "solve",
+      "approach": "Greedy prefix sum matching.",
+      "code": "def solve(nums: list[int]) -> bool:\n    total_sum = sum(nums)\n    if total_sum % 3 != 0:\n        return False\n    target = total_sum // 3\n    current_sum = 0\n    found_first = False\n    count = 0\n    for i in range(len(nums) - 1):\n        current_sum += nums[i]\n        if not found_first and current_sum == target:\n            found_first = True\n            current_sum = 0\n        elif found_first and current_sum == target:\n            count += 1\n            return True\n    return False",
+      "explanation": "We calculate the target sum as total/3. We then iterate through the array to find the first subarray that sums to target. Once found, we reset the running sum and look for the second subarray that sums to target. If we find both, the remainder of the array must also sum to target.",
+      "steps": [
+        "Calculate total sum of the array.",
+        "Check if total sum is divisible by 3. If not, return False.",
+        "Set target = total // 3.",
+        "Iterate through the array up to the second to last element, keeping a running sum.",
+        "When the running sum hits target, mark the first split and reset running sum.",
+        "When the second split occurs (sum hits target again), return True.",
+        "If the loop finishes without finding two splits, return False."
+      ],
+      "time_complexity": "O(N)",
+      "time_complexity_explanation": "We traverse the array exactly once.",
+      "space_complexity": "O(1)",
+      "space_complexity_explanation": "We only use a few integer variables regardless of input size."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "nums": [
+            0,
+            0,
+            0
+          ]
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "expected_output": false
+      },
+      {
+        "input": {
+          "nums": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "nums": [
+            10,
+            -10,
+            10,
+            -10,
+            10,
+            -10
+          ]
+        },
+        "expected_output": true
+      }
+    ],
+    "id": "dsa-0001",
+    "challenge_number": 1,
+    "date": "2026-12-22",
+    "solution_verification": "structural-only; not execution-verified"
+  }
+]

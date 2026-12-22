@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One Python DSA problem every day. Read, reason, and build a consistent practice.">
+  <meta name="theme-color" content="#f8f9fb">
+  <title>Daily DSA — One problem. Every day.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5747'/%3E%3Ctext x='11' y='43' font-family='monospace' font-size='31' fill='white'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#challenge">Skip to challenge</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Daily DSA home"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span><span>Daily <strong>DSA</strong></span></a>
+    <nav aria-label="Main navigation"><a href="#archive">Archive</a><a id="repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button id="theme-toggle" class="quiet" type="button" aria-label="Switch to dark theme">Dark theme</button></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-title"><div><p class="eyebrow">A little practice. A lasting habit.</p><h1 id="intro-title">One problem.<br><span>Every day.</span></h1><p class="intro-copy">A daily Python challenge to sharpen your thinking.<br>Take your time. Find your approach. Keep going.</p></div><div class="intro-aside"><span class="mono">01 / THINK<br>02 / SOLVE<br>03 / UNDERSTAND</span><p>Small steps, stronger instincts.</p></div></section>
+    <section class="overview" aria-label="Your learning progress">
+      <div><span class="stat-label">Challenges</span><strong id="total">0</strong></div>
+      <div><span class="stat-label">Solved</span><strong id="solved">0</strong></div>
+      <div><span class="stat-label">Remaining</span><strong id="remaining">0</strong></div>
+      <div><span class="stat-label">Current streak</span><strong><span id="streak">0</span> <small>days</small></strong></div>
+      <div class="completion"><span class="stat-label">Completion <b id="percentage">0%</b></span><progress id="progress" max="100" value="0" aria-label="Overall completion">0%</progress></div>
+    </section>
+    <p id="storage-notice" class="notice" role="status" hidden></p>
+    <section id="load-state" class="state" role="status"><p>Loading your daily practice…</p></section>
+    <button id="retry" type="button" hidden>Try loading again</button>
+    <article id="challenge" class="challenge" tabindex="-1" hidden aria-labelledby="challenge-title">
+      <div class="section-top"><span id="latest-label" class="eyebrow">Latest challenge</span><a id="back-latest" href="#challenge" hidden>Back to latest ↑</a></div>
+      <div class="challenge-meta"><span id="challenge-number" class="mono"></span><span id="challenge-date"></span><span id="difficulty" class="difficulty"></span><span id="topic"></span></div>
+      <h2 id="challenge-title"></h2><div id="tags" class="tags"></div>
+      <section class="prose"><h3>The problem</h3><p id="problem-statement"></p></section>
+      <div class="format-grid"><section class="prose"><h3>Input</h3><p id="input-format"></p></section><section class="prose"><h3>Output</h3><p id="output-format"></p></section></div>
+      <section><h3>Constraints</h3><ul id="constraints" class="constraints"></ul></section>
+      <section><h3>Examples</h3><div id="examples" class="examples"></div></section>
+      <section><div class="section-top"><h3>Your starting point</h3><button id="copy-starter" class="quiet" type="button">Copy starter</button></div><pre><code id="starter-code"></code></pre></section>
+      <section class="hints-section"><h3>A nudge in the right direction</h3><p class="muted">Try your own approach first. Open one hint at a time.</p><div id="hints"></div></section>
+      <section class="solution-section"><div class="section-top"><div><h3>Understand the solution</h3><p class="muted">Ready to compare approaches?</p></div><button id="show-solution" type="button" aria-expanded="false" aria-controls="solution">Show solution</button></div>
+        <div id="solution" hidden>
+          <p id="verification" class="notice"></p><h4 id="solution-approach"></h4><p id="solution-explanation" class="prose"></p><ol id="solution-steps" class="prose"></ol>
+          <div class="section-top"><h4>Python solution</h4><button id="copy-solution" class="quiet" type="button">Copy code</button></div><pre><code id="solution-code"></code></pre>
+          <div class="format-grid"><section><h4>Time complexity · <span id="time-complexity" class="mono"></span></h4><p id="time-explanation" class="prose"></p></section><section><h4>Space complexity · <span id="space-complexity" class="mono"></span></h4><p id="space-explanation" class="prose"></p></section></div>
+          <h4>Test cases</h4><div id="test-cases" class="examples"></div>
+        </div>
+      </section>
+      <div class="practice-actions"><div><button id="mark-solved" class="primary" type="button" aria-pressed="false">Mark as solved</button><span id="solved-date" class="muted"></span></div><nav aria-label="Challenge navigation"><button id="previous-challenge" class="quiet" type="button">← Previous</button><button id="next-challenge" class="quiet" type="button">Next →</button></nav></div>
+      <p id="copy-status" class="muted" role="status" aria-live="polite"></p>
+    </article>
+    <section id="archive" class="archive" aria-labelledby="archive-title">
+      <div class="section-top"><div><p class="eyebrow">Your practice library</p><h2 id="archive-title">The archive</h2></div><p id="archive-count" class="muted" role="status"></p></div>
+      <div class="filters"><label class="search-label">Search<input id="search" type="search" placeholder="Find a challenge…"></label><label>Difficulty<select id="filter-difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic<select id="filter-topic"><option value="">All topics</option></select></label><label>Status<select id="filter-status"><option value="">All challenges</option><option value="solved">Solved</option><option value="unsolved">Unsolved</option></select></label><label>Sort<select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></div>
+      <div id="archive-list" class="archive-list"></div>
+      <div class="pagination"><button id="page-previous" class="quiet" type="button">← Previous page</button><span id="page-label" class="mono" role="status">Page 1 of 1</span><button id="page-next" class="quiet" type="button">Next page →</button></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Daily DSA <span aria-hidden="true">/</span> Consistency over intensity.</span><span>Progress stays in this browser. <span id="footer-year"></span></span></footer>
+  <noscript><p class="wrap">Enable JavaScript to load the challenge archive and track your practice.</p></noscript>
+</body>
+</html>

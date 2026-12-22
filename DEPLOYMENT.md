@@ -1,0 +1,13 @@
+- **Push the project:** Create a GitHub repository and push this project to its default branch, including `.github/workflows/` and `data/challenges.json`.
+- **Add the API key:** Under **Settings → Secrets and variables → Actions → Secrets**, add `GEMINI_API_KEY` with your Google AI Studio key. Keep `.env` out of Git.
+- **Choose a model (optional):** Under Actions **Variables**, add `GEMINI_MODEL` to override the default `gemini-3.1-flash-lite` model.
+- **Allow archive updates:** Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**. Branch protection must allow the workflow to push challenge commits.
+- **Enable site publishing:** Under Actions **Variables**, add `ENABLE_PAGES` with the value `true`.
+- **Configure GitHub Pages:** Under **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
+- **Generate the first challenge:** Open **Actions → Daily DSA challenge → Run workflow** and select the default branch. If today's challenge already exists, generation is skipped.
+- **Publish the website:** A successful daily workflow triggers **Publish Daily DSA**. You can also run that workflow manually on the default branch.
+- **Open the deployed site:** Use the deployment URL shown in the **Publish Daily DSA** workflow or the repository's Pages settings.
+- **Check the result:** Confirm the latest challenge appears and that search, hints, solutions, and solved status work.
+- **Daily updates:** Generation is scheduled for **06:00 Asia/Kolkata** each day; GitHub may delay scheduled runs. Successful runs automatically publish the latest archive.
+- **Publish frontend changes:** Push changes to `index.html`, `styles.css`, or `app.js` on the default branch to trigger publishing.
+- **Troubleshoot failures:** Check the failed step in **Actions**. Verify the API key, model access, quota, repository permissions, and `ENABLE_PAGES=true`, then rerun the workflow.

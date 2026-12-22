@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Daily DSA challenge archive",
+  "type": "array",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "maxLength": 140,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "slug": {
+        "maxLength": 180,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "title": "Slug",
+        "type": "string"
+      },
+      "difficulty": {
+        "enum": [
+          "Easy",
+          "Medium",
+          "Hard"
+        ],
+        "title": "Difficulty",
+        "type": "string"
+      },
+      "topic": {
+        "enum": [
+          "Arrays",
+          "Strings",
+          "Hash Map",
+          "Sets",
+          "Two Pointers",
+          "Sliding Window",
+          "Stack",
+          "Queue",
+          "Linked List",
+          "Binary Search",
+          "Sorting",
+          "Recursion",
+          "Backtracking",
+          "Trees",
+          "Binary Search Tree",
+          "Heap and Priority Queue",
+          "Graphs",
+          "Breadth-first Search",
+          "Depth-first Search",
+          "Greedy Algorithms",
+          "Dynamic Programming",
+          "Prefix Sum",
+          "Bit Manipulation",
+          "Matrix",
+          "Intervals",
+          "Union Find",
+          "Trie"
+        ],
+        "title": "Topic",
+        "type": "string"
+      },
+      "tags": {
+        "items": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "title": "Tags",
+        "type": "array"
+      },
+      "problem_statement": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Problem Statement",
+        "type": "string"
+      },
+      "input_format": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Input Format",
+        "type": "string"
+      },
+      "output_format": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Output Format",
+        "type": "string"
+      },
+      "constraints": {
+        "items": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 1,
+        "title": "Constraints",
+        "type": "array"
+      },
+      "examples": {
+        "items": {
+          "$ref": "#/$defs/Example"
+        },
+        "maxItems": 4,
+        "minItems": 2,
+        "title": "Examples",
+        "type": "array"
+      },
+      "hints": {
+        "items": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxItems": 4,
+        "minItems": 2,
+        "title": "Hints",
+        "type": "array"
+      },
+      "starter_code": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "title": "Starter Code",
+        "type": "string"
+      },
+      "solution": {
+        "$ref": "#/$defs/Solution"
+      },
+      "test_cases": {
+        "items": {
+          "$ref": "#/$defs/TestCase"
+        },
+        "maxItems": 10,
+        "minItems": 5,
+        "title": "Test Cases",
+        "type": "array"
+      },
+      "id": {
+        "pattern": "^dsa-[0-9]{4,}$",
+        "title": "Id",
+        "type": "string"
+      },
+      "challenge_number": {
+        "minimum": 1,
+        "title": "Challenge Number",
+        "type": "integer"
+      },
+      "date": {
+        "format": "date",
+        "title": "Date",
+        "type": "string"
+      },
+      "solution_verification": {
+        "const": "structural-only; not execution-verified",
+        "title": "Solution Verification",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "slug",
+      "difficulty",
+      "topic",
+      "tags",
+      "problem_statement",
+      "input_format",
+      "output_format",
+      "constraints",
+      "examples",
+      "hints",
+      "starter_code",
+      "solution",
+      "test_cases",
+      "id",
+      "challenge_number",
+      "date",
+      "solution_verification"
+    ],
+    "title": "Challenge",
+    "type": "object"
+  },
+  "$defs": {
+    "Example": {
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Input",
+          "type": "object"
+        },
+        "expected_output": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "explanation": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input",
+        "expected_output",
+        "explanation"
+      ],
+      "title": "Example",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Solution": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "const": "python",
+          "title": "Language",
+          "type": "string"
+        },
+        "function_name": {
+          "maxLength": 80,
+          "pattern": "^[a-z_][a-z0-9_]*$",
+          "title": "Function Name",
+          "type": "string"
+        },
+        "approach": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Approach",
+          "type": "string"
+        },
+        "code": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 2,
+          "title": "Steps",
+          "type": "array"
+        },
+        "time_complexity": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Time Complexity",
+          "type": "string"
+        },
+        "time_complexity_explanation": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Time Complexity Explanation",
+          "type": "string"
+        },
+        "space_complexity": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Space Complexity",
+          "type": "string"
+        },
+        "space_complexity_explanation": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Space Complexity Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "function_name",
+        "approach",
+        "code",
+        "explanation",
+        "steps",
+        "time_complexity",
+        "time_complexity_explanation",
+        "space_complexity",
+        "space_complexity_explanation"
+      ],
+      "title": "Solution",
+      "type": "object"
+    },
+    "TestCase": {
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Input",
+          "type": "object"
+        },
+        "expected_output": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "required": [
+        "input",
+        "expected_output"
+      ],
+      "title": "TestCase",
+      "type": "object"
+    }
+  }
+}

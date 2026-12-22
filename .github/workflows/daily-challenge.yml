@@ -1,0 +1,53 @@
+name: Daily DSA challenge
+
+on:
+  schedule:
+    # 06:00 India Standard Time (Asia/Kolkata).
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-dsa-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    # Scheduled runs use the default branch. Manual runs must also use it.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out latest default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install generation dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run tests without API access
+        run: python -m unittest discover -s tests -v
+      - name: Generate only if today's challenge is missing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/generate_challenge.py
+      - name: Commit and push changed archive
+        run: |
+          git add -- data/challenges.json
+          if git diff --cached --quiet; then
+            echo "No challenge changes."
+            exit 0
+          fi
+          number=$(python -c 'import json; print(json.load(open("data/challenges.json"))[-1]["challenge_number"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat(challenge): add daily DSA challenge #$(printf '%03d' "$number")"
+          git push
