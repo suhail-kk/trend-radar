@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   generate:
+    environment: PROD
     # Scheduled runs use the default branch. Manual runs must also use it.
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
