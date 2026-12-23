@@ -137,5 +137,98 @@
     "challenge_number": 1,
     "date": "2026-12-22",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Vowel Cluster Symmetry",
+    "slug": "vowel-cluster-symmetry",
+    "difficulty": "Easy",
+    "topic": "Strings",
+    "tags": [
+      "Strings",
+      "Easy",
+      "Vowels"
+    ],
+    "problem_statement": "Given a string consisting of lowercase English letters, determine if the sequence of vowels (a, e, i, o, u) is symmetric when reading from left to right versus right to left. Consonants should be ignored entirely in this symmetry check.",
+    "input_format": "A single string 's' containing lowercase English letters.",
+    "output_format": "A boolean value: true if the sequence of vowels is a palindrome, false otherwise.",
+    "constraints": [
+      "The length of the string is between 0 and 1000.",
+      "The string contains only lowercase English letters."
+    ],
+    "examples": [
+      {
+        "input": {
+          "s": "applepie"
+        },
+        "expected_output": false,
+        "explanation": "The vowels are 'a', 'e', 'i', 'e'. The sequence 'aeie' is not a palindrome."
+      },
+      {
+        "input": {
+          "s": "racecar"
+        },
+        "expected_output": true,
+        "explanation": "The vowels are 'a', 'e', 'a'. The sequence 'aea' is a palindrome."
+      }
+    ],
+    "hints": [
+      "Focus only on extracting the characters that are vowels from the original string.",
+      "Once you have a list or string of just the vowels, checking for symmetry is equivalent to checking if a string reads the same forwards and backwards.",
+      "Remember that an empty sequence of vowels is technically symmetric (a palindrome)."
+    ],
+    "starter_code": "def check_vowel_symmetry(s: str) -> bool: pass",
+    "solution": {
+      "language": "python",
+      "function_name": "check_vowel_symmetry",
+      "approach": "Extract all vowels into a list and verify if the list is equal to its reverse.",
+      "code": "def check_vowel_symmetry(s: str) -> bool:\n    vowels = 'aeiou'\n    extracted = [char for char in s if char in vowels]\n    return extracted == extracted[::-1]",
+      "explanation": "The function first filters the input string to keep only characters found in the set of vowels. It then compares this filtered sequence with its reverse using Python's slicing syntax.",
+      "steps": [
+        "Define a reference string containing all vowels.",
+        "Use a list comprehension to filter the input string to extract only vowels.",
+        "Compare the list of extracted vowels to the reversed version of itself.",
+        "Return the boolean result of the equality comparison."
+      ],
+      "time_complexity": "O(N)",
+      "time_complexity_explanation": "We iterate through the input string exactly once to filter vowels, and then perform a comparison that takes time proportional to the number of vowels found (at most N).",
+      "space_complexity": "O(N)",
+      "space_complexity_explanation": "In the worst case (a string of all vowels), we store a list of size N."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "s": "aeiou"
+        },
+        "expected_output": false
+      },
+      {
+        "input": {
+          "s": "level"
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "s": "xyz"
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "s": ""
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "s": "aba"
+        },
+        "expected_output": true
+      }
+    ],
+    "id": "dsa-0002",
+    "challenge_number": 2,
+    "date": "2026-12-23",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
