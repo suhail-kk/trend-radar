@@ -365,5 +365,138 @@
     "challenge_number": 3,
     "date": "2026-12-24",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Unique Contribution Streak",
+    "slug": "unique-contribution-streak",
+    "difficulty": "Medium",
+    "topic": "Sets",
+    "tags": [
+      "Sets",
+      "Sliding Window",
+      "Data Streams"
+    ],
+    "problem_statement": "You are given a list of integers representing daily project contributions. A 'unique streak' is defined as a contiguous sub-segment of days where every single contribution value is distinct. Your goal is to find the maximum possible length of such a unique streak in the provided list.",
+    "input_format": "A list of integers named contributions.",
+    "output_format": "An integer representing the maximum length of a contiguous segment where all elements are unique.",
+    "constraints": [
+      "0 <= len(contributions) <= 100000",
+      "-1000000000 <= contributions[i] <= 1000000000"
+    ],
+    "examples": [
+      {
+        "input": {
+          "contributions": [
+            1,
+            2,
+            3,
+            2,
+            4,
+            5
+          ]
+        },
+        "expected_output": 4,
+        "explanation": "The longest unique streaks are [1, 2, 3] (length 3) and [3, 2, 4, 5] (length 4). The maximum length is 4."
+      },
+      {
+        "input": {
+          "contributions": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        "expected_output": 1,
+        "explanation": "Every element is the same, so the longest streak with distinct values is just any single element, length 1."
+      }
+    ],
+    "hints": [
+      "Consider using a sliding window approach where you maintain a set of elements currently in the window.",
+      "If you encounter an element already in your set, you need to shrink the window from the left until the duplicate is removed.",
+      "The time complexity should be linear because each element is added and removed from the set at most once."
+    ],
+    "starter_code": "def find_max_unique_streak(contributions: list[int]) -> int:\n    pass",
+    "solution": {
+      "language": "python",
+      "function_name": "find_max_unique_streak",
+      "approach": "Sliding Window with a Hash Set",
+      "code": "def find_max_unique_streak(contributions: list[int]) -> int:\n    seen = set()\n    left = 0\n    max_len = 0\n    for right in range(len(contributions)):\n        while contributions[right] in seen:\n            seen.remove(contributions[left])\n            left += 1\n        seen.add(contributions[right])\n        max_len = max(max_len, right - left + 1)\n    return max_len",
+      "explanation": "The function uses two pointers to maintain a window of unique integers. As we expand the right pointer, if we hit a duplicate, we shrink the left side until the duplicate is removed from the set.",
+      "steps": [
+        "Initialize an empty set 'seen' to track elements in the current window.",
+        "Initialize 'left' pointer to 0 and 'max_len' to 0.",
+        "Iterate through the array with a 'right' pointer.",
+        "If the element at 'right' is already in 'seen', remove elements starting from 'left' until the duplicate is gone, incrementing 'left' each time.",
+        "Add the element at 'right' to 'seen' and update 'max_len' with the current window size.",
+        "Return 'max_len'."
+      ],
+      "time_complexity": "O(N)",
+      "time_complexity_explanation": "Each element is added and removed from the set at most once, leading to linear time complexity relative to the size of the input list.",
+      "space_complexity": "O(K)",
+      "space_complexity_explanation": "K is the size of the set, which is at most the number of distinct elements in the input list, or O(N) in the worst case."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "contributions": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "expected_output": 5
+      },
+      {
+        "input": {
+          "contributions": []
+        },
+        "expected_output": 0
+      },
+      {
+        "input": {
+          "contributions": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "expected_output": 1
+      },
+      {
+        "input": {
+          "contributions": [
+            10,
+            20,
+            30,
+            10,
+            20,
+            40
+          ]
+        },
+        "expected_output": 3
+      },
+      {
+        "input": {
+          "contributions": [
+            1,
+            2,
+            3,
+            4,
+            3,
+            5,
+            6
+          ]
+        },
+        "expected_output": 4
+      }
+    ],
+    "id": "dsa-0004",
+    "challenge_number": 4,
+    "date": "2026-12-25",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
