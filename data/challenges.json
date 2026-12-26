@@ -498,5 +498,135 @@
     "challenge_number": 4,
     "date": "2026-12-25",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Sorted Pair Parity Filter",
+    "slug": "sorted-pair-parity-filter",
+    "difficulty": "Easy",
+    "topic": "Two Pointers",
+    "tags": [
+      "Arrays",
+      "Two Pointers",
+      "Sorting"
+    ],
+    "problem_statement": "Given a sorted list of integers, identify if there exists a pair of elements at different indices (i, j) such that the sum of the elements is even, and the pair is separated by exactly one other element (i.e., j = i + 2). Return True if at least one such pair exists, otherwise False.",
+    "input_format": "A list of integers named 'nums'.",
+    "output_format": "A boolean indicating if an index i exists such that (nums[i] + nums[i+2]) is even.",
+    "constraints": [
+      "3 <= len(nums) <= 1000",
+      "-10000 <= nums[i] <= 10000"
+    ],
+    "examples": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "expected_output": true,
+        "explanation": "Indices 0 and 2 have values 1 and 3. Sum is 4 (even). Returns True."
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        "expected_output": false,
+        "explanation": "Pairs are (1,4) sum 5 (odd), (2,5) sum 7 (odd). No even sum found."
+      }
+    ],
+    "hints": [
+      "Focus on the relationship between the sum of two numbers and their parity: the sum of two numbers is even if both are even or both are odd.",
+      "A sliding window approach or a single pass with two pointers can check elements at distance 2.",
+      "Since the index constraint is fixed at i and i+2, you only need to iterate through the list once until the third-to-last element."
+    ],
+    "starter_code": "def sorted_pair_parity_filter(nums: list[int]) -> bool: pass",
+    "solution": {
+      "language": "python",
+      "function_name": "sorted_pair_parity_filter",
+      "approach": "Linear iteration checking parity of elements at offset 2.",
+      "code": "def sorted_pair_parity_filter(nums: list[int]) -> bool:\n    for i in range(len(nums) - 2):\n        if (nums[i] + nums[i + 2]) % 2 == 0:\n            return True\n    return False",
+      "explanation": "The sum of two integers is even if both have the same parity (both odd or both even). We iterate through the array using a pointer i and compare nums[i] with nums[i+2].",
+      "steps": [
+        "Initialize a loop from index 0 to len(nums) - 3.",
+        "For each index, calculate the sum of nums[i] and nums[i+2].",
+        "Check if the sum is divisible by 2 using the modulo operator.",
+        "Return True immediately if an even sum is found.",
+        "If the loop finishes without returning, return False."
+      ],
+      "time_complexity": "O(n)",
+      "time_complexity_explanation": "We traverse the list exactly once.",
+      "space_complexity": "O(1)",
+      "space_complexity_explanation": "We only use a few integer variables for loop indexing and calculation."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        "expected_output": false
+      },
+      {
+        "input": {
+          "nums": [
+            10,
+            20,
+            30
+          ]
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            1,
+            1
+          ]
+        },
+        "expected_output": true
+      },
+      {
+        "input": {
+          "nums": [
+            1,
+            2,
+            3,
+            5,
+            7
+          ]
+        },
+        "expected_output": true
+      }
+    ],
+    "id": "dsa-0005",
+    "challenge_number": 5,
+    "date": "2026-12-26",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
