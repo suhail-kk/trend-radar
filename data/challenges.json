@@ -771,5 +771,167 @@
     "challenge_number": 6,
     "date": "2026-12-27",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Recent Event Log Deduplication",
+    "slug": "recent-event-log-deduplication",
+    "difficulty": "Easy",
+    "topic": "Stack",
+    "tags": [
+      "Stack",
+      "Deduplication",
+      "Linear Processing"
+    ],
+    "problem_statement": "You are given a list of strings representing a sequence of user actions in an application. Due to network latency, duplicate actions are occasionally recorded consecutively. A duplicate action is defined as an action that is identical to the one immediately preceding it in the original sequence. Your task is to process the log and remove only the redundant consecutive duplicates using a stack-based approach. The result should be a list of strings where no two adjacent elements are the same.",
+    "input_format": "The input is a list of strings named 'logs'.",
+    "output_format": "The output is a list of strings containing the processed log without consecutive duplicates.",
+    "constraints": [
+      "1 <= len(logs) <= 1000",
+      "Each string in logs consists of lowercase English letters.",
+      "The length of each string is between 1 and 20."
+    ],
+    "examples": [
+      {
+        "input": {
+          "logs": [
+            "login",
+            "click",
+            "click",
+            "scroll",
+            "login",
+            "login"
+          ]
+        },
+        "expected_output": [
+          "login",
+          "click",
+          "scroll",
+          "login"
+        ],
+        "explanation": "The second 'click' is a duplicate of the first. The second 'login' is a duplicate of the first. After removing consecutive duplicates, only one of each remains."
+      },
+      {
+        "input": {
+          "logs": [
+            "a",
+            "a",
+            "b",
+            "b",
+            "a",
+            "a"
+          ]
+        },
+        "expected_output": [
+          "a",
+          "b",
+          "a"
+        ],
+        "explanation": "Consecutive duplicates 'a', 'a' are reduced to 'a', 'b', 'b' to 'b', and 'a', 'a' to 'a'."
+      }
+    ],
+    "hints": [
+      "Think about how a stack can help you keep track of the most recently processed item.",
+      "When iterating through the list, only add an item to the stack if the stack is empty or the item is different from the top of the stack.",
+      "If the item is the same as the top of the stack, simply skip it because it is a consecutive duplicate."
+    ],
+    "starter_code": "def process_logs(logs: list[str]) -> list[str]:\n    # Implement logic here\n    return []",
+    "solution": {
+      "language": "python",
+      "function_name": "process_logs",
+      "approach": "Use a stack to maintain the sequence of unique consecutive events. For each element in the input, compare it with the last element added to the stack. If they differ, push the new element onto the stack.",
+      "code": "def process_logs(logs: list[str]) -> list[str]:\n    stack = []\n    for log in logs:\n        if not stack or stack[-1] != log:\n            stack.append(log)\n    return stack",
+      "explanation": "A stack naturally tracks the 'last processed' element at the top. By checking the top of the stack against the current element, we can immediately identify and ignore consecutive duplicates.",
+      "steps": [
+        "Initialize an empty list to act as a stack.",
+        "Iterate through each element in the input list.",
+        "Check if the stack is empty or if the last element in the stack is not equal to the current element.",
+        "If the condition is met, append the current element to the stack.",
+        "Return the final stack contents."
+      ],
+      "time_complexity": "O(n)",
+      "time_complexity_explanation": "We iterate through the input list exactly once, performing constant time operations (append and peek) per element.",
+      "space_complexity": "O(n)",
+      "space_complexity_explanation": "In the worst case where there are no consecutive duplicates, the stack will store all n elements."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "logs": [
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        },
+        "expected_output": [
+          "a"
+        ]
+      },
+      {
+        "input": {
+          "logs": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "expected_output": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "input": {
+          "logs": [
+            "home",
+            "nav",
+            "home",
+            "nav"
+          ]
+        },
+        "expected_output": [
+          "home",
+          "nav",
+          "home",
+          "nav"
+        ]
+      },
+      {
+        "input": {
+          "logs": [
+            "x",
+            "y",
+            "y",
+            "z",
+            "z",
+            "z",
+            "x"
+          ]
+        },
+        "expected_output": [
+          "x",
+          "y",
+          "z",
+          "x"
+        ]
+      },
+      {
+        "input": {
+          "logs": [
+            "click"
+          ]
+        },
+        "expected_output": [
+          "click"
+        ]
+      }
+    ],
+    "id": "dsa-0007",
+    "challenge_number": 7,
+    "date": "2026-12-28",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
