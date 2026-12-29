@@ -933,5 +933,133 @@
     "challenge_number": 7,
     "date": "2026-12-28",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Timed Task Processor",
+    "slug": "timed-task-processor",
+    "difficulty": "Medium",
+    "topic": "Queue",
+    "tags": [
+      "Queue",
+      "Simulation",
+      "Scheduling"
+    ],
+    "problem_statement": "You are building a task scheduler that manages tasks with specific time durations. Tasks are processed in a First-In-First-Out manner. However, if a task takes longer than a given 'quantum' time, it is interrupted, its remaining time is reduced by the quantum, and it is moved to the back of the queue. If a task completes within or exactly at the quantum time, it is finished. Given a list of tasks where each integer represents the duration required, and an integer quantum, return the total time taken until all tasks are completed.",
+    "input_format": "The input consists of a list of integers 'tasks' where each integer is the duration of a task, and an integer 'quantum' representing the maximum time slice allowed per turn.",
+    "output_format": "An integer representing the total clock cycles elapsed until every task in the queue is finished.",
+    "constraints": [
+      "tasks length is between 1 and 1000",
+      "each duration in tasks is between 1 and 1000",
+      "quantum is between 1 and 1000"
+    ],
+    "examples": [
+      {
+        "input": {
+          "tasks": [
+            3,
+            1,
+            2
+          ],
+          "quantum": 2
+        },
+        "expected_output": 6,
+        "explanation": "1. Task 0 (3) takes 2, remaining 1. Total time: 2. Queue: [1, 2, 1]. 2. Task 1 (1) finishes. Total time: 3. Queue: [2, 1]. 3. Task 2 (2) finishes. Total time: 5. Queue: [1]. 4. Task 0 (1) finishes. Total time: 6."
+      },
+      {
+        "input": {
+          "tasks": [
+            5,
+            5
+          ],
+          "quantum": 3
+        },
+        "expected_output": 10,
+        "explanation": "1. Task 0 (5) takes 3, remaining 2. Total time: 3. Queue: [5, 2]. 2. Task 1 (5) takes 3, remaining 2. Total time: 6. Queue: [2, 2]. 3. Task 0 (2) finishes. Total time: 8. Queue: [2]. 4. Task 1 (2) finishes. Total time: 10."
+      }
+    ],
+    "hints": [
+      "Think about using a queue data structure to maintain the order of tasks that still need processing.",
+      "If a task is not finished, update its remaining time and append it to the back of the queue.",
+      "The total time is the sum of all time slices consumed during each turn."
+    ],
+    "starter_code": "def process_tasks(tasks: list[int], quantum: int) -> int:\n    return 0",
+    "solution": {
+      "language": "python",
+      "function_name": "process_tasks",
+      "approach": "Simulation using a collections.deque to represent the task queue.",
+      "code": "from collections import deque\ndef process_tasks(tasks: list[int], quantum: int) -> int:\n    queue = deque(tasks)\n    total_time = 0\n    while queue:\n        current_task = queue.popleft()\n        if current_task <= quantum:\n            total_time += current_task\n        else:\n            total_time += quantum\n            queue.append(current_task - quantum)\n    return total_time",
+      "explanation": "We use a deque to simulate the CPU scheduler. In each step, we remove the front task, process it for either its duration or the quantum time, and if it still has duration left, we push it back to the end of the queue.",
+      "steps": [
+        "Initialize a deque with the provided task durations.",
+        "Initialize a total_time counter to 0.",
+        "While the queue is not empty, remove the front task.",
+        "If task duration <= quantum, add duration to total_time.",
+        "Else, add quantum to total_time and subtract quantum from the task duration, then push it to the end of the queue.",
+        "Return total_time."
+      ],
+      "time_complexity": "O(N * M/Q) where N is number of tasks, M is max duration, Q is quantum.",
+      "time_complexity_explanation": "In the worst case, each task is split multiple times until its remaining duration is <= quantum.",
+      "space_complexity": "O(N)",
+      "space_complexity_explanation": "We store the tasks in a deque, which takes space proportional to the number of tasks."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "tasks": [
+            1,
+            1,
+            1
+          ],
+          "quantum": 1
+        },
+        "expected_output": 3
+      },
+      {
+        "input": {
+          "tasks": [
+            10
+          ],
+          "quantum": 2
+        },
+        "expected_output": 10
+      },
+      {
+        "input": {
+          "tasks": [
+            2,
+            4,
+            6
+          ],
+          "quantum": 3
+        },
+        "expected_output": 12
+      },
+      {
+        "input": {
+          "tasks": [
+            5,
+            2,
+            8
+          ],
+          "quantum": 4
+        },
+        "expected_output": 15
+      },
+      {
+        "input": {
+          "tasks": [
+            7,
+            7,
+            7
+          ],
+          "quantum": 5
+        },
+        "expected_output": 21
+      }
+    ],
+    "id": "dsa-0008",
+    "challenge_number": 8,
+    "date": "2026-12-29",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
