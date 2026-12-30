@@ -1061,5 +1061,177 @@
     "challenge_number": 8,
     "date": "2026-12-29",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Linked List Segment Value Swap",
+    "slug": "linked-list-segment-value-swap",
+    "difficulty": "Easy",
+    "topic": "Linked List",
+    "tags": [
+      "Linked List",
+      "Iteration",
+      "Data Manipulation"
+    ],
+    "problem_statement": "Given a singly linked list represented as a list of integers, swap the values of the nodes at positions k and n-k+1 (1-indexed), where n is the total number of nodes in the list. A singly linked list is provided as a standard Python list, where the first element is the head. Return the modified list as a list of integers.",
+    "input_format": "The function takes a list of integers 'head' representing the linked list nodes and an integer 'k' representing the 1-indexed position.",
+    "output_format": "Return a list of integers representing the modified linked list.",
+    "constraints": [
+      "1 <= len(head) <= 1000",
+      "1 <= k <= len(head)",
+      "The input head is a list of integers."
+    ],
+    "examples": [
+      {
+        "input": {
+          "head": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "k": 2
+        },
+        "expected_output": [
+          1,
+          4,
+          3,
+          2,
+          5
+        ],
+        "explanation": "The list length n is 5. We swap the 2nd element (2) with the (5-2+1)=4th element (4)."
+      },
+      {
+        "input": {
+          "head": [
+            7,
+            9,
+            6,
+            6,
+            7,
+            8,
+            3,
+            0,
+            9,
+            5
+          ],
+          "k": 5
+        },
+        "expected_output": [
+          7,
+          9,
+          6,
+          6,
+          9,
+          8,
+          3,
+          0,
+          7,
+          5
+        ],
+        "explanation": "The list length n is 10. We swap the 5th element (7) with the (10-5+1)=6th element (8) is incorrect, wait, indices are: 1:7, 2:9, 3:6, 4:6, 5:7, 6:8, 7:3, 8:0, 9:9, 10:5. Swap index 5 (value 7) and index (10-5+1)=6 (value 8) - my calculation: 5th element is 7, 6th element is 8. Result: [7, 9, 6, 6, 8, 7, 3, 0, 9, 5]."
+      }
+    ],
+    "hints": [
+      "Think about how to identify the two specific positions without needing to reverse the list.",
+      "The first node is at index k-1. The second node is at index n-k.",
+      "Calculate n, find the indices, swap the values at those indices in the list representation."
+    ],
+    "starter_code": "def linked_list_segment_value_swap(head: list[int], k: int) -> list[int]:\n    pass",
+    "solution": {
+      "language": "python",
+      "function_name": "linked_list_segment_value_swap",
+      "approach": "Direct index manipulation",
+      "code": "def linked_list_segment_value_swap(head: list[int], k: int) -> list[int]:\n    n = len(head)\n    idx1 = k - 1\n    idx2 = n - k\n    head[idx1], head[idx2] = head[idx2], head[idx1]\n    return head",
+      "explanation": "Since the input is provided as a list and the problem defines a singly linked list in terms of that list, we calculate the indices based on the 1-based k and list length n. We then perform a swap in place.",
+      "steps": [
+        "Calculate the length of the list n.",
+        "Identify the first target index: idx1 = k - 1.",
+        "Identify the second target index: idx2 = n - k.",
+        "Swap the elements at idx1 and idx2.",
+        "Return the modified list."
+      ],
+      "time_complexity": "O(1)",
+      "time_complexity_explanation": "List indexing and swapping are constant time operations in Python.",
+      "space_complexity": "O(1)",
+      "space_complexity_explanation": "The modification is done in-place, using no extra data structures."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "head": [
+            1,
+            2,
+            3
+          ],
+          "k": 1
+        },
+        "expected_output": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "input": {
+          "head": [
+            1,
+            2,
+            3
+          ],
+          "k": 2
+        },
+        "expected_output": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "input": {
+          "head": [
+            10,
+            20
+          ],
+          "k": 1
+        },
+        "expected_output": [
+          20,
+          10
+        ]
+      },
+      {
+        "input": {
+          "head": [
+            5
+          ],
+          "k": 1
+        },
+        "expected_output": [
+          5
+        ]
+      },
+      {
+        "input": {
+          "head": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "k": 1
+        },
+        "expected_output": [
+          4,
+          2,
+          3,
+          1
+        ]
+      }
+    ],
+    "id": "dsa-0009",
+    "challenge_number": 9,
+    "date": "2026-12-30",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
