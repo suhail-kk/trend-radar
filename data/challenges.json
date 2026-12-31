@@ -1233,5 +1233,149 @@
     "challenge_number": 9,
     "date": "2026-12-30",
     "solution_verification": "structural-only; not execution-verified"
+  },
+  {
+    "title": "Minimum Capacity Power Grid",
+    "slug": "minimum-capacity-power-grid",
+    "difficulty": "Medium",
+    "topic": "Binary Search",
+    "tags": [
+      "Binary Search",
+      "Optimization",
+      "Greedy"
+    ],
+    "problem_statement": "You are managing a power grid where a series of power plants are located along a single transmission line at given distances from the start. You need to supply energy to k specific residential hubs that are also located along this line. To maintain grid stability, you must pick k plants such that the minimum distance between any two selected plants is as large as possible. Given a list of plant locations sorted in non-decreasing order and an integer k, find the maximum possible minimum distance between any two selected plants.",
+    "input_format": "plant_locations: list[int], k: int",
+    "output_format": "int",
+    "constraints": [
+      "2 <= k <= len(plant_locations)",
+      "2 <= len(plant_locations) <= 100000",
+      "0 <= plant_locations[i] <= 1000000000",
+      "plant_locations is sorted in non-decreasing order"
+    ],
+    "examples": [
+      {
+        "input": {
+          "plant_locations": [
+            1,
+            2,
+            8,
+            4,
+            9
+          ],
+          "k": 3
+        },
+        "expected_output": 3,
+        "explanation": "If we select plants at 1, 4, and 8, the distances are 3 (4-1) and 4 (8-4). The minimum distance is 3. Any higher minimum distance is impossible."
+      },
+      {
+        "input": {
+          "plant_locations": [
+            0,
+            5,
+            10,
+            15,
+            20
+          ],
+          "k": 2
+        },
+        "expected_output": 20,
+        "explanation": "Selecting plants at 0 and 20 gives a minimum distance of 20."
+      }
+    ],
+    "hints": [
+      "Think about the problem in reverse: if you assume a minimum distance 'x', can you verify if it's possible to place k plants such that all gaps are at least 'x'?",
+      "The verify function can be implemented greedily: place the first plant at the first location, then place the next plant at the first available location that is at least 'x' distance away.",
+      "Since the feasibility function is monotonic (if 'x' works, any distance less than 'x' also works), you can use binary search on the range of possible distances [0, max(plant_locations)]."
+    ],
+    "starter_code": "def find_max_min_distance(plant_locations: list[int], k: int) -> int:\n    pass",
+    "solution": {
+      "language": "python",
+      "function_name": "find_max_min_distance",
+      "approach": "Binary Search on the Answer",
+      "code": "def find_max_min_distance(plant_locations: list[int], k: int) -> int:\n    plant_locations.sort()\n    def can_place(min_dist: int) -> bool:\n        count = 1\n        last_pos = plant_locations[0]\n        for i in range(1, len(plant_locations)):\n            if plant_locations[i] - last_pos >= min_dist:\n                count += 1\n                last_pos = plant_locations[i]\n        return count >= k\n    low = 0\n    high = plant_locations[-1] - plant_locations[0]\n    ans = 0\n    while low <= high:\n        mid = (low + high) // 2\n        if can_place(mid):\n            ans = mid\n            low = mid + 1\n        else:\n            high = mid - 1\n    return ans",
+      "explanation": "We use binary search to find the largest possible minimum distance. The range of possible answers is between 0 and the total distance (max - min). For a chosen distance, we greedily check if it's feasible to pick k plants.",
+      "steps": [
+        "Sort the plant locations to ensure greedy selection works.",
+        "Define a helper function 'can_place(mid)' which returns true if at least k plants can be separated by distance 'mid'.",
+        "Set the search range 'low' to 0 and 'high' to the maximum possible distance.",
+        "Perform binary search: if 'can_place' returns true, try a larger distance; otherwise, reduce the search range.",
+        "Return the last successful 'mid' value."
+      ],
+      "time_complexity": "O(N log(D))",
+      "time_complexity_explanation": "Sorting takes O(N log N). The binary search runs O(log D) times where D is the range of distances. In each step, we iterate through the list once (O(N)).",
+      "space_complexity": "O(1)",
+      "space_complexity_explanation": "We only use a few variables for tracking bounds and current state."
+    },
+    "test_cases": [
+      {
+        "input": {
+          "plant_locations": [
+            1,
+            2,
+            8,
+            4,
+            9
+          ],
+          "k": 3
+        },
+        "expected_output": 3
+      },
+      {
+        "input": {
+          "plant_locations": [
+            0,
+            100
+          ],
+          "k": 2
+        },
+        "expected_output": 100
+      },
+      {
+        "input": {
+          "plant_locations": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "k": 5
+        },
+        "expected_output": 1
+      },
+      {
+        "input": {
+          "plant_locations": [
+            0,
+            5,
+            8,
+            12,
+            15,
+            20
+          ],
+          "k": 3
+        },
+        "expected_output": 10
+      },
+      {
+        "input": {
+          "plant_locations": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            60
+          ],
+          "k": 6
+        },
+        "expected_output": 10
+      }
+    ],
+    "id": "dsa-0010",
+    "challenge_number": 10,
+    "date": "2026-12-31",
+    "solution_verification": "structural-only; not execution-verified"
   }
 ]
